@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -25,6 +29,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run Pytest Test Suite
-        run: |
-          pytest -v
+      - name: Run Tests & Coverage Gate (min 70%)
+        uses: VNMB-Holding/.github/actions/coverage-gate@main
+        with:
+          threshold: "70"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
